@@ -1,0 +1,327 @@
+/* ==========================================================================
+   1. VARIABLES & CONFIGURACIÓN DE TEMAS
+   ========================================================================== */
+:root {
+    /* Tema Oscuro Cyberpunk Original */
+    --color-principal: #38bdf8;
+    --fondo-oscuro: #0f172a;
+    --color-texto: #f1f5f9;
+    --borde-tarjeta: rgba(255, 255, 255, 0.08);
+    --fondo-tarjeta: rgba(30, 41, 59, 0.4);
+    --fondo-input: rgba(15, 23, 42, 0.8);
+}
+
+/* Soporte de Modo Claro solicitado */
+body[data-theme="claro"] {
+    --fondo-oscuro: #f8fafc;
+    --color-texto: #0f172a;
+    --borde-tarjeta: rgba(15, 23, 42, 0.12);
+    --fondo-tarjeta: #ffffff;
+    --color-principal: #0284c7;
+    --fondo-input: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    padding: 100px 20px 40px;
+    /* Separación fija para evitar que el header fijo tape el contenido */
+    background: linear-gradient(135deg, var(--fondo-oscuro) 0%, #020617 100%);
+    color: var(--color-texto);
+    min-height: 100vh;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ==========================================================================
+   2. NAVEGACIÓN Y CABECERA (Solución al Hallazgo 1 y 2)
+   ========================================================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--borde-tarjeta);
+    z-index: 1000;
+}
+
+body[data-theme="claro"] header {
+    background: rgba(248, 250, 252, 0.9);
+}
+
+.titulo-galeria {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(to right, #c084fc, #6366f1, var(--color-principal));
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+}
+
+header nav {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+/* Estilos de enlaces unificados para no dejarlos huérfanos */
+.nav-link {
+    color: var(--color-texto);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 6px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-link:hover {
+    background: var(--borde-tarjeta);
+    color: var(--color-principal);
+}
+
+.btn-theme {
+    background: transparent;
+    border: 1px solid var(--color-principal);
+    color: var(--color-texto);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.btn-theme:hover {
+    background: var(--color-principal);
+    color: #ffffff;
+}
+
+/* ==========================================================================
+   3. CATÁLOGO & TARJETAS
+   ========================================================================== */
+.galeria {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto 40px;
+}
+
+.tarjeta {
+    flex: 1 1 calc(33.33% - 20px);
+    max-width: calc(33.33% - 20px);
+    background: var(--fondo-tarjeta);
+    border: 1px solid var(--borde-tarjeta);
+    border-radius: 20px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: rgba(99, 102, 241, 0.4);
+    box-shadow: 0 15px 35px -5px rgba(99, 102, 241, 0.25), 0 0 20px rgba(56, 189, 248, 0.1);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 14px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: transform 0.4s ease;
+}
+
+.tarjeta:hover img {
+    transform: scale(1.05);
+}
+
+.tarjeta h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-texto);
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #22d3ee;
+    text-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+}
+
+/* ==========================================================================
+   4. CALCULADORA, CONTROLES & TABLAS (Solución al Hallazgo 1)
+   ========================================================================== */
+#form-presupuesto {
+    display: flex;
+    gap: 10px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* Remoción de los controles por defecto del sistema operativo */
+#monto {
+    flex-grow: 1;
+    padding: 10px;
+    background: var(--fondo-input);
+    border: 1px solid var(--borde-tarjeta);
+    color: var(--color-texto);
+    border-radius: 8px;
+    font-family: inherit;
+}
+
+#btn-guardar-presupuesto {
+    padding: 10px 20px;
+    background: var(--color-principal);
+    border: none;
+    color: #ffffff;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+#btn-guardar-presupuesto:hover {
+    opacity: 0.9;
+}
+
+.controles-compra {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    width: 100%;
+}
+
+.input-cantidad {
+    width: 60px;
+    padding: 8px;
+    background: var(--fondo-input);
+    border: 1px solid var(--color-principal);
+    color: var(--color-texto);
+    border-radius: 8px;
+    text-align: center;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.btn-comprar {
+    flex-grow: 1;
+    background: linear-gradient(to right, #6366f1, var(--color-principal));
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+}
+
+.btn-comprar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+table {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: rgba(30, 41, 59, 0.6);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--borde-tarjeta);
+    text-align: center;
+}
+
+th {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--color-principal);
+}
+
+canvas {
+    display: block;
+    margin: 20px auto;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+/* Área de renderizado del Fetch */
+.api-noticias-container {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    background: rgba(30, 41, 59, 0.2);
+    border: 1px dashed var(--color-principal);
+    border-radius: 10px;
+    text-align: center;
+}
+
+#contenedor-api-data p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--color-texto);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    border-top: 1px solid var(--borde-tarjeta);
+    color: var(--color-principal);
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   5. RESPONSIVIDAD (Solución al Hallazgo 2)
+   ========================================================================== */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .titulo-galeria {
+        font-size: 1.3rem;
+    }
+
+    header nav {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .tarjeta {
+        flex: 1 1 calc(50% - 15px);
+        max-width: calc(50% - 15px);
+    }
+}
+
+@media (max-width: 480px) {
+    .tarjeta {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+}

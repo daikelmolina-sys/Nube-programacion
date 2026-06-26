@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Franelas Mundial 2026</title>
+</head>
+
+<body>
+
+    <header>
+        <h1 class="titulo-galeria">Franelas Mundial 2026</h1>
+        <!-- Accesibilidad añadida -->
+        <nav aria-label="Navegación principal">
+            <a href="#tienda" class="nav-link">Tienda</a>
+            <a href="#datos" class="nav-link">Estadísticas</a>
+            <!-- Control para el cambio de tema solicitado -->
+            <button id="toggle-theme" class="btn-theme" aria-label="Cambiar modo de color">🌓 Modo</button>
+        </nav>
+    </header>
+
+    <!-- Solución Hallazgo 5: Inclusión de la etiqueta estructural main -->
+    <main>
+        <section id="tienda" class="galeria" aria-label="Catálogo de Franelas">
+            <div class="tarjeta">
+                <img src="argentina.webp" alt="Franela de Argentina">
+                <h3>Argentina</h3>
+                <p>$80</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para Argentina">
+                    <button class="btn-comprar" data-nombre="Argentina" data-precio="80">Comprar</button>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <img src="brasil.webp" alt="Franela de Brasil">
+                <h3>Brasil</h3>
+                <p>$65</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para Brasil">
+                    <button class="btn-comprar" data-nombre="Brasil" data-precio="65">Comprar</button>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <img src="Alemania.webp" alt="Franela de Alemania">
+                <h3>Alemania</h3>
+                <p>$70</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para Alemania">
+                    <button class="btn-comprar" data-nombre="Alemania" data-precio="70">Comprar</button>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <img src="portugal.webp" alt="Franela de Portugal">
+                <h3>Portugal</h3>
+                <p>$60</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para Portugal">
+                    <button class="btn-comprar" data-nombre="Portugal" data-precio="60">Comprar</button>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <img src="Colombia.webp" alt="Franela de Colombia">
+                <h3>Colombia</h3>
+                <p>$75</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para Colombia">
+                    <button class="btn-comprar" data-nombre="Colombia" data-precio="75">Comprar</button>
+                </div>
+            </div>
+            <div class="tarjeta">
+                <img src="España.webp" alt="Franela de España">
+                <h3>España</h3>
+                <p>$90</p>
+                <div class="controles-compra">
+                    <input type="number" class="input-cantidad" value="1" min="1" max="10"
+                        aria-label="Cantidad para España">
+                    <button class="btn-comprar" data-nombre="España" data-precio="90">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos" aria-label="Sección de analítica y presupuesto">
+            <h2>Calculadora de Presupuesto</h2>
+            <form id="form-presupuesto">
+                <input type="number" id="monto" placeholder="Tu presupuesto ($)" required min="1">
+                <button type="submit" id="btn-guardar-presupuesto">Guardar</button>
+            </form>
+
+            <canvas id="graficoCanvas" width="400" height="100"></canvas>
+
+            <!-- Solución Hallazgo 4: Contenedor dinámico visible para la respuesta del Fetch API -->
+            <div id="api-container" style="margin-top: 20px; border: 1px solid #38bdf8; padding: 10px;">
+                <h3>Noticias del Mundial</h3>
+                <p id="api-content">Cargando datos...</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Selección</th>
+                        <th>Precio</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Argentina</td>
+                        <td>$80</td>
+                    </tr>
+                    <tr>
+                        <td>Brasil</td>
+                        <td>$65</td>
+                    </tr>
+                    <tr>
+                        <td>Alemania</td>
+                        <td>$70</td>
+                    </tr>
+                    <tr>
+                        <td>Portugal</td>
+                        <td>$60</td>
+                    </tr>
+                    <tr>
+                        <td>Colombia</td>
+                        <td>$75</td>
+                    </tr>
+                    <tr>
+                        <td>España</td>
+                        <td>$90</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Ubicación: <span id="ubicacion">Detectando...</span></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
